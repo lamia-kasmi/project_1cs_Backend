@@ -22,6 +22,8 @@ from django.db.models import Q
 from django.contrib.auth import logout
 from django.http import JsonResponse
 from .utils import create_sessions_for_weeks,calculate_charge_and_sup
+from rest_framework import generics, permissions
+from rest_framework.parsers import MultiPartParser, FormParser
 
 
 # Users CRUD
@@ -92,6 +94,20 @@ class AdminDetail(generics.RetrieveUpdateDestroyAPIView):
 class ExamsList(generics.ListCreateAPIView):
     queryset = Exams.objects.all()
     serializer_class = ExamsSerializer
+    def create(self, request, *args, **kwargs):
+        # Check if request data is a list
+        if isinstance(request.data, list):
+            serializer = self.get_serializer(data=request.data, many=True)
+        else:
+            serializer = self.get_serializer(data=[request.data], many=True)
+
+        serializer.is_valid(raise_exception=True)
+        self.perform_create(serializer)
+        headers = self.get_success_headers(serializer.data)
+        return Response(serializer.data, status=status.HTTP_201_CREATED, headers=headers)
+
+    def perform_create(self, serializer):
+        serializer.save()
 
 class ExamsDetail(generics.RetrieveUpdateDestroyAPIView):
     queryset = Exams.objects.all()
@@ -181,6 +197,20 @@ class ReportDetail(generics.RetrieveUpdateAPIView):
 class SemestreList(generics.ListCreateAPIView):
     queryset = Semestre.objects.all()
     serializer_class = SemestreSerializer
+    def create(self, request, *args, **kwargs):
+        # Check if request data is a list
+        if isinstance(request.data, list):
+            serializer = self.get_serializer(data=request.data, many=True)
+        else:
+            serializer = self.get_serializer(data=[request.data], many=True)
+
+        serializer.is_valid(raise_exception=True)
+        self.perform_create(serializer)
+        headers = self.get_success_headers(serializer.data)
+        return Response(serializer.data, status=status.HTTP_201_CREATED, headers=headers)
+
+    def perform_create(self, serializer):
+        serializer.save()
 
 class SemestreDetail(generics.RetrieveUpdateDestroyAPIView):
     queryset = Semestre.objects.all()
@@ -196,6 +226,20 @@ class SemestreDetail(generics.RetrieveUpdateDestroyAPIView):
 class DepartementList(generics.ListCreateAPIView):
     queryset = Departement.objects.all()
     serializer_class = DepartementSerializer
+    def create(self, request, *args, **kwargs):
+        # Check if request data is a list
+        if isinstance(request.data, list):
+            serializer = self.get_serializer(data=request.data, many=True)
+        else:
+            serializer = self.get_serializer(data=[request.data], many=True)
+
+        serializer.is_valid(raise_exception=True)
+        self.perform_create(serializer)
+        headers = self.get_success_headers(serializer.data)
+        return Response(serializer.data, status=status.HTTP_201_CREATED, headers=headers)
+
+    def perform_create(self, serializer):
+        serializer.save()
 
 class DepartementDetail(generics.RetrieveUpdateDestroyAPIView):
     queryset = Departement.objects.all()
@@ -284,6 +328,20 @@ class PromoList(generics.ListCreateAPIView):
         if departement_id:
             queryset = queryset.filter(departement_id=departement_id)
         return queryset
+    def create(self, request, *args, **kwargs):
+        # Check if request data is a list
+        if isinstance(request.data, list):
+            serializer = self.get_serializer(data=request.data, many=True)
+        else:
+            serializer = self.get_serializer(data=[request.data], many=True)
+
+        serializer.is_valid(raise_exception=True)
+        self.perform_create(serializer)
+        headers = self.get_success_headers(serializer.data)
+        return Response(serializer.data, status=status.HTTP_201_CREATED, headers=headers)
+
+    def perform_create(self, serializer):
+        serializer.save()
 
 class PromoDetail(generics.RetrieveUpdateDestroyAPIView):
     queryset = Promo.objects.all()
@@ -306,6 +364,20 @@ class SectionList(generics.ListCreateAPIView):
         if promo_id:
             queryset = queryset.filter(promo_id=promo_id)
         return queryset
+    def create(self, request, *args, **kwargs):
+        # Check if request data is a list
+        if isinstance(request.data, list):
+            serializer = self.get_serializer(data=request.data, many=True)
+        else:
+            serializer = self.get_serializer(data=[request.data], many=True)
+
+        serializer.is_valid(raise_exception=True)
+        self.perform_create(serializer)
+        headers = self.get_success_headers(serializer.data)
+        return Response(serializer.data, status=status.HTTP_201_CREATED, headers=headers)
+
+    def perform_create(self, serializer):
+        serializer.save()
 
 class SectionDetail(generics.RetrieveUpdateDestroyAPIView):
     queryset = Section.objects.all()
@@ -327,6 +399,20 @@ class GroupList(generics.ListCreateAPIView):
         if section_id:
             queryset = queryset.filter(section_id=section_id)
         return queryset
+    def create(self, request, *args, **kwargs):
+        # Check if request data is a list
+        if isinstance(request.data, list):
+            serializer = self.get_serializer(data=request.data, many=True)
+        else:
+            serializer = self.get_serializer(data=[request.data], many=True)
+
+        serializer.is_valid(raise_exception=True)
+        self.perform_create(serializer)
+        headers = self.get_success_headers(serializer.data)
+        return Response(serializer.data, status=status.HTTP_201_CREATED, headers=headers)
+
+    def perform_create(self, serializer):
+        serializer.save()
 
 class GroupDetail(generics.RetrieveUpdateDestroyAPIView):
     queryset = Group.objects.all()
@@ -354,6 +440,20 @@ class ModuleList(generics.ListCreateAPIView):
             queryset = queryset.filter(semestre_id=semestre_id, promo_id=promo_id)
 
         return queryset
+    def create(self, request, *args, **kwargs):
+        # Check if request data is a list
+        if isinstance(request.data, list):
+            serializer = self.get_serializer(data=request.data, many=True)
+        else:
+            serializer = self.get_serializer(data=[request.data], many=True)
+
+        serializer.is_valid(raise_exception=True)
+        self.perform_create(serializer)
+        headers = self.get_success_headers(serializer.data)
+        return Response(serializer.data, status=status.HTTP_201_CREATED, headers=headers)
+
+    def perform_create(self, serializer):
+        serializer.save()
 
 class ModuleDetail(generics.RetrieveUpdateDestroyAPIView):
     queryset = Module.objects.all()
@@ -368,6 +468,20 @@ class ModuleDetail(generics.RetrieveUpdateDestroyAPIView):
 class GradeList(generics.ListCreateAPIView):
     queryset = Grade.objects.all()
     serializer_class = GradeSerializer
+    def create(self, request, *args, **kwargs):
+        # Check if request data is a list
+        if isinstance(request.data, list):
+            serializer = self.get_serializer(data=request.data, many=True)
+        else:
+            serializer = self.get_serializer(data=[request.data], many=True)
+
+        serializer.is_valid(raise_exception=True)
+        self.perform_create(serializer)
+        headers = self.get_success_headers(serializer.data)
+        return Response(serializer.data, status=status.HTTP_201_CREATED, headers=headers)
+
+    def perform_create(self, serializer):
+        serializer.save()
 
 class GradeDetail(generics.RetrieveUpdateDestroyAPIView):
     queryset = Grade.objects.all()
@@ -410,20 +524,44 @@ class WeeklySessionDetail(generics.RetrieveUpdateDestroyAPIView):
         self.perform_update(serializer)
         return Response(serializer.data)
 
+class CCPListView(generics.ListAPIView):
+    queryset = CustomUser.objects.exclude(ccp__isnull=True, cle__isnull=True).values('ccp', 'cle')
+    serializer_class = CCPSerializer
+
+class EmailListView(generics.ListAPIView):
+    queryset = CustomUser.objects.exclude(email__isnull=True).values('email')
+    serializer_class = EmailSerializer
+class RibListView(generics.ListAPIView):
+    queryset = CustomUser.objects.exclude(RIB__isnull=True).values('RIB')
+    serializer_class = RibSerializer
+    
+class UserProfilePhotoUploadView(generics.UpdateAPIView):
+    queryset = CustomUser.objects.all()
+    serializer_class = UserProfilePhotoSerializer
+    permission_classes = [permissions.IsAuthenticated]
+    parser_classes = [MultiPartParser, FormParser]
+
+    def get_object(self):
+        user = self.request.user
+        if user.is_anonymous:
+            # Handle anonymous user case, maybe return a dummy user or raise an error
+            raise NotAuthenticated("User is not authenticated")
+        return user
+
 
 # this is for algorithm : 
 class SessionCreateView(APIView):
     def post(self, request, *args, **kwargs):
         data = request.data.copy()
-        POUR = data.pop('POUR',None)
-        if POUR == 'Que pour une semaine':
+        selectedOption = data.pop('selectedOption',None)
+        if selectedOption == 'Que pour une semaine':
             serializer = ExtraSessionSerializer(data=data)
             # Your validation and saving process for WeeklySession
-        elif POUR == 'Pour le semestre':
+        elif selectedOption == 'Pour le semestre':
             serializer = WeeklySessionSerializer(data=data)
             # Your validation and saving process for ExtraSession
         else:
-            return Response({"error": "Invalid value for specific_field"}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({"error": "Invalid value for specific_field"}, status=status.HTTPromo_400_BAD_REQUEST)
 
         if serializer.is_valid():
             serializer.save()
